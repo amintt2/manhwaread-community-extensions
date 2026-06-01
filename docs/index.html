@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ManhwaRead Community Extensions</title>
+  <meta name="description" content="Community-maintained directory of Paperback 0.8 source extensions for ManhwaRead." />
+  <style>
+    :root { --bg:#0f0f0f; --card:#1a1a1a; --border:#2a2a2a; --accent:#6d5efb; --muted:#8a8a8a; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:#eee; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.5; }
+    .wrap { max-width:880px; margin:0 auto; padding:32px 20px 64px; }
+    h1 { font-size:1.6rem; margin:0 0 6px; }
+    .sub { color:var(--muted); font-size:.95rem; margin:0 0 20px; }
+    .note { background:#1c1830; border:1px solid #2f2a4a; border-radius:12px; padding:12px 16px; font-size:.85rem; color:#c9c4e6; margin-bottom:24px; }
+    .links { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
+    a.btn, button.btn { display:inline-flex; align-items:center; gap:6px; font-size:.85rem; padding:8px 14px; border-radius:10px; text-decoration:none; cursor:pointer; border:1px solid var(--border); background:var(--card); color:#eee; }
+    a.btn.primary, button.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    a.btn:hover, button.btn:hover { border-color:var(--accent); }
+    .grid { display:grid; gap:14px; }
+    .repo { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .repo h3 { margin:0 0 4px; font-size:1.05rem; }
+    .repo p { margin:0 0 12px; color:var(--muted); font-size:.88rem; }
+    .badge { font-size:.7rem; padding:2px 8px; border-radius:999px; margin-left:8px; vertical-align:middle; }
+    .badge.sfw { background:#10331f; color:#5fd99a; }
+    .badge.mixed { background:#33301a; color:#e6c95f; }
+    .badge.nsfw { background:#331a1f; color:#e66f86; }
+    .repo .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .url { font-family:ui-monospace,monospace; font-size:.78rem; color:#666; word-break:break-all; margin-top:10px; }
+    footer { margin-top:40px; color:var(--muted); font-size:.8rem; border-top:1px solid var(--border); padding-top:20px; }
+    .site-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:24px; font-size:.82rem; color:var(--muted); }
+    .site-row input { flex:1; min-width:220px; background:#111; border:1px solid var(--border); border-radius:8px; padding:7px 10px; color:#eee; font-size:.82rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ManhwaRead Community Extensions</h1>
+    <p class="sub">A community directory of Paperback&nbsp;0.8 sources you can install on ManhwaRead.</p>
+
+    <div class="note">
+      ⚠️ Community-run — <strong>not affiliated with or endorsed by ManhwaRead</strong>.
+      ManhwaRead hosts no content; it only reads sources you choose to install.
+      What you add is your choice and responsibility.
+    </div>
+
+    <div class="links">
+      <a class="btn primary" id="open-site" href="#">Open ManhwaRead</a>
+      <a class="btn" id="build-docs" href="#">Build an extension</a>
+      <a class="btn" href="https://discord.gg/PfJD24Yutx" target="_blank" rel="noopener">Discord</a>
+      <a class="btn" href="https://github.com/amintt2/manhwaread-community-extensions" target="_blank" rel="noopener">Contribute on GitHub</a>
+    </div>
+
+    <div class="site-row">
+      <label for="site">Your ManhwaRead URL:</label>
+      <input id="site" type="text" />
+      <button class="btn" id="save-site">Use this</button>
+    </div>
+
+    <div class="grid" id="grid">Loading directory…</div>
+
+    <footer>
+      This page links to community-maintained repositories. It hosts no copyrighted content.
+      Source code: <a href="https://github.com/amintt2/manhwaread-community-extensions" style="color:var(--accent)">github.com/amintt2/manhwaread-community-extensions</a>
+    </footer>
+  </div>
+
+  <script>
+    // Default ManhwaRead instance. Visitors can override it (stored locally) in
+    // case the site moves or they self-host.
+    const DEFAULT_SITE = 'https://manhwa-read.mciut.fr';
+    let site = (localStorage.getItem('mr_site') || DEFAULT_SITE).replace(/\/+$/, '');
+
+    const siteInput = document.getElementById('site');
+    const grid = document.getElementById('grid');
+
+    function applySite() {
+      siteInput.value = site;
+      document.getElementById('open-site').href = site + '/';
+      document.getElementById('build-docs').href = site + '/docs/extensions';
+      render();
+    }
+
+    document.getElementById('save-site').addEventListener('click', () => {
+      site = (siteInput.value || DEFAULT_SITE).trim().replace(/\/+$/, '');
+      localStorage.setItem('mr_site', site);
+      applySite();
+    });
+
+    let repos = [];
+    function render() {
+      if (!repos.length) { grid.textContent = 'No repositories listed yet.'; return; }
+      grid.innerHTML = '';
+      for (const r of repos) {
+        const hint = (r.contentHint || 'mixed').toLowerCase();
+        const installUrl = site + '/extensions?repo=' + encodeURIComponent(r.url);
+        const el = document.createElement('div');
+        el.className = 'repo';
+        el.innerHTML =
+          '<h3>' + esc(r.name) + '<span class="badge ' + hint + '">' + hint + '</span></h3>' +
+          '<p>' + esc(r.description || '') + '</p>' +
+          '<div class="actions">' +
+            '<a class="btn primary" href="' + esc(installUrl) + '">Add to ManhwaRead</a>' +
+            '<button class="btn" data-copy="' + esc(r.url) + '">Copy URL</button>' +
+          '</div>' +
+          '<div class="url">' + esc(r.url) + '</div>';
+        grid.appendChild(el);
+      }
+      grid.querySelectorAll('button[data-copy]').forEach(b =>
+        b.addEventListener('click', () => {
+          navigator.clipboard.writeText(b.getAttribute('data-copy'));
+          b.textContent = 'Copied!';
+          setTimeout(() => (b.textContent = 'Copy URL'), 1200);
+        })
+      );
+    }
+
+    function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+
+    fetch('repos.json')
+      .then(r => r.json())
+      .then(d => { repos = Array.isArray(d.repos) ? d.repos : (Array.isArray(d) ? d : []); applySite(); })
+      .catch(() => { grid.textContent = 'Could not load the directory.'; });
+
+    applySite();
+  </script>
+</body>
+</html>
