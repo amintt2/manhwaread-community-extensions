@@ -6,30 +6,38 @@
   <title>ManhwaRead Community Extensions</title>
   <meta name="description" content="Community-maintained directory of Paperback 0.8 source extensions for ManhwaRead." />
   <style>
-    :root { --bg:#0f0f0f; --card:#1a1a1a; --border:#2a2a2a; --accent:#6d5efb; --muted:#8a8a8a; }
+    :root { --bg:#0f0f0f; --card:#1a1a1a; --tile:#141414; --border:#2a2a2a; --accent:#6d5efb; --muted:#8a8a8a; }
     * { box-sizing: border-box; }
     body { margin:0; background:var(--bg); color:#eee; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.5; }
-    .wrap { max-width:880px; margin:0 auto; padding:32px 20px 64px; }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 20px 64px; }
     h1 { font-size:1.6rem; margin:0 0 6px; }
     .sub { color:var(--muted); font-size:.95rem; margin:0 0 20px; }
     .note { background:#1c1830; border:1px solid #2f2a4a; border-radius:12px; padding:12px 16px; font-size:.85rem; color:#c9c4e6; margin-bottom:24px; }
-    .links { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
+    .links { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px; }
     a.btn, button.btn { display:inline-flex; align-items:center; gap:6px; font-size:.85rem; padding:8px 14px; border-radius:10px; text-decoration:none; cursor:pointer; border:1px solid var(--border); background:var(--card); color:#eee; }
     a.btn.primary, button.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
     a.btn:hover, button.btn:hover { border-color:var(--accent); }
-    .grid { display:grid; gap:14px; }
-    .repo { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; }
-    .repo h3 { margin:0 0 4px; font-size:1.05rem; }
-    .repo p { margin:0 0 12px; color:var(--muted); font-size:.88rem; }
-    .badge { font-size:.7rem; padding:2px 8px; border-radius:999px; margin-left:8px; vertical-align:middle; }
-    .badge.sfw { background:#10331f; color:#5fd99a; }
-    .badge.mixed { background:#33301a; color:#e6c95f; }
-    .badge.nsfw { background:#331a1f; color:#e66f86; }
-    .repo .actions { display:flex; gap:8px; flex-wrap:wrap; }
-    .url { font-family:ui-monospace,monospace; font-size:.78rem; color:#666; word-break:break-all; margin-top:10px; }
-    footer { margin-top:40px; color:var(--muted); font-size:.8rem; border-top:1px solid var(--border); padding-top:20px; }
-    .site-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:24px; font-size:.82rem; color:var(--muted); }
+    .site-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:28px; font-size:.82rem; color:var(--muted); }
     .site-row input { flex:1; min-width:220px; background:#111; border:1px solid var(--border); border-radius:8px; padding:7px 10px; color:#eee; font-size:.82rem; }
+    .repo { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
+    .repo-head { display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+    .repo-head .meta { flex:1; min-width:200px; }
+    .repo-head h3 { margin:0 0 3px; font-size:1.1rem; }
+    .repo-head p { margin:0; color:var(--muted); font-size:.86rem; }
+    .repo-head .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .count { color:var(--muted); font-size:.78rem; margin:14px 0 10px; }
+    .sources { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+    .src { display:flex; align-items:center; gap:10px; background:var(--tile); border:1px solid var(--border); border-radius:10px; padding:8px 10px; }
+    .src img { width:34px; height:34px; border-radius:8px; object-fit:cover; background:#222; flex-shrink:0; }
+    .src .ph { width:34px; height:34px; border-radius:8px; background:#2a2a2a; display:flex; align-items:center; justify-content:center; color:#666; font-weight:700; flex-shrink:0; }
+    .src .info { min-width:0; }
+    .src .nm { font-size:.84rem; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .src .tags { font-size:.72rem; color:var(--muted); display:flex; gap:5px; flex-wrap:wrap; margin-top:2px; }
+    .src .r { padding:0 5px; border-radius:5px; }
+    .src .r.mature, .src .r.adult { background:#331a1f; color:#e66f86; }
+    .url { font-family:ui-monospace,monospace; font-size:.76rem; color:#666; word-break:break-all; margin-top:12px; }
+    .err { color:#e66f86; font-size:.82rem; }
+    footer { margin-top:40px; color:var(--muted); font-size:.8rem; border-top:1px solid var(--border); padding-top:20px; }
   </style>
 </head>
 <body>
@@ -39,7 +47,7 @@
 
     <div class="note">
       ⚠️ Community-run — <strong>not affiliated with or endorsed by ManhwaRead</strong>.
-      ManhwaRead hosts no content; it only reads sources you choose to install.
+      ManhwaRead hosts no content and ships with no sources; it only reads sources you choose to install.
       What you add is your choice and responsibility.
     </div>
 
@@ -56,7 +64,7 @@
       <button class="btn" id="save-site">Use this</button>
     </div>
 
-    <div class="grid" id="grid">Loading directory…</div>
+    <div id="grid">Loading directory…</div>
 
     <footer>
       This page links to community-maintained repositories. It hosts no copyrighted content.
@@ -65,63 +73,114 @@
   </div>
 
   <script>
-    // Default ManhwaRead instance. Visitors can override it (stored locally) in
-    // case the site moves or they self-host.
     const DEFAULT_SITE = 'https://manhwa-read.mciut.fr';
     let site = (localStorage.getItem('mr_site') || DEFAULT_SITE).replace(/\/+$/, '');
+
+    const FLAGS = {
+      english:'🇬🇧', french:'🇫🇷', spanish:'🇪🇸', portuguese:'🇵🇹', brazilian:'🇧🇷',
+      korean:'🇰🇷', japanese:'🇯🇵', chinese:'🇨🇳', german:'🇩🇪', italian:'🇮🇹',
+      russian:'🇷🇺', arabic:'🇸🇦', indonesian:'🇮🇩', vietnamese:'🇻🇳', turkish:'🇹🇷',
+      thai:'🇹🇭', polish:'🇵🇱', 'multi language':'🌐', 'multi-language':'🌐', multi:'🌐'
+    };
 
     const siteInput = document.getElementById('site');
     const grid = document.getElementById('grid');
 
-    function applySite() {
+    function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+    function repoBase(u){ return String(u).trim().replace(/\/+$/,''); }
+    // Same icon resolution the app uses: bare filename lives under includes/.
+    function iconUrl(base, id, icon){
+      if (!icon) return null;
+      return icon.includes('/') ? base+'/'+id+'/'+icon : base+'/'+id+'/includes/'+icon;
+    }
+    function tagChip(t){
+      const txt = String(t.text || '');
+      const low = txt.toLowerCase();
+      if (FLAGS[low]) return '<span>'+FLAGS[low]+' '+esc(txt)+'</span>';
+      if (/18\+|adult|mature|nsfw/i.test(txt)) return '<span class="r mature">'+esc(txt)+'</span>';
+      return '<span>'+esc(txt)+'</span>';
+    }
+
+    function applySite(){
       siteInput.value = site;
       document.getElementById('open-site').href = site + '/';
       document.getElementById('build-docs').href = site + '/docs/extensions';
-      render();
     }
-
     document.getElementById('save-site').addEventListener('click', () => {
-      site = (siteInput.value || DEFAULT_SITE).trim().replace(/\/+$/, '');
+      site = (siteInput.value || DEFAULT_SITE).trim().replace(/\/+$/,'');
       localStorage.setItem('mr_site', site);
       applySite();
+      grid.querySelectorAll('a[data-install]').forEach(a => {
+        a.href = site + '/extensions?repo=' + encodeURIComponent(a.getAttribute('data-install'));
+      });
     });
 
-    let repos = [];
-    function render() {
-      if (!repos.length) { grid.textContent = 'No repositories listed yet.'; return; }
-      grid.innerHTML = '';
-      for (const r of repos) {
-        const hint = (r.contentHint || 'mixed').toLowerCase();
-        const installUrl = site + '/extensions?repo=' + encodeURIComponent(r.url);
+    function renderSources(container, base, sources){
+      container.querySelector('.count').textContent = sources.length + ' source' + (sources.length===1?'':'s');
+      const wrap = container.querySelector('.sources');
+      wrap.innerHTML = '';
+      for (const s of sources){
+        const icon = iconUrl(base, s.id, s.icon);
+        const rating = String(s.contentRating||'').toLowerCase();
+        const tags = (s.tags||[]).map(tagChip).join('');
         const el = document.createElement('div');
-        el.className = 'repo';
+        el.className = 'src';
         el.innerHTML =
-          '<h3>' + esc(r.name) + '<span class="badge ' + hint + '">' + hint + '</span></h3>' +
-          '<p>' + esc(r.description || '') + '</p>' +
-          '<div class="actions">' +
-            '<a class="btn primary" href="' + esc(installUrl) + '">Add to ManhwaRead</a>' +
-            '<button class="btn" data-copy="' + esc(r.url) + '">Copy URL</button>' +
-          '</div>' +
-          '<div class="url">' + esc(r.url) + '</div>';
-        grid.appendChild(el);
+          (icon ? '<img src="'+esc(icon)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<div class=ph>'+esc((s.name||'?')[0])+'</div>\'">'
+                : '<div class="ph">'+esc((s.name||'?')[0])+'</div>') +
+          '<div class="info"><div class="nm">'+esc(s.name||s.id)+'</div>'+
+          '<div class="tags">'+ (rating==='mature'||rating==='adult' ? '<span class="r '+rating+'">18+</span>' : '') + tags +'</div></div>';
+        wrap.appendChild(el);
       }
-      grid.querySelectorAll('button[data-copy]').forEach(b =>
-        b.addEventListener('click', () => {
-          navigator.clipboard.writeText(b.getAttribute('data-copy'));
-          b.textContent = 'Copied!';
-          setTimeout(() => (b.textContent = 'Copy URL'), 1200);
-        })
-      );
     }
 
-    function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+    async function buildRepo(r){
+      const base = repoBase(r.url);
+      const card = document.createElement('div');
+      card.className = 'repo';
+      const installUrl = site + '/extensions?repo=' + encodeURIComponent(base);
+      card.innerHTML =
+        '<div class="repo-head">'+
+          '<div class="meta"><h3>'+esc(r.name)+'</h3><p>'+esc(r.description||'')+'</p></div>'+
+          '<div class="actions">'+
+            '<a class="btn primary" data-install="'+esc(base)+'" href="'+esc(installUrl)+'">Add to ManhwaRead</a>'+
+            '<button class="btn" data-copy="'+esc(base)+'">Copy URL</button>'+
+          '</div>'+
+        '</div>'+
+        '<div class="count">Loading sources…</div>'+
+        '<div class="sources"></div>'+
+        '<div class="url">'+esc(base)+'</div>';
+      grid.appendChild(card);
 
-    fetch('repos.json')
-      .then(r => r.json())
-      .then(d => { repos = Array.isArray(d.repos) ? d.repos : (Array.isArray(d) ? d : []); applySite(); })
-      .catch(() => { grid.textContent = 'Could not load the directory.'; });
+      card.querySelector('button[data-copy]').addEventListener('click', e => {
+        navigator.clipboard.writeText(base);
+        e.target.textContent = 'Copied!';
+        setTimeout(()=>e.target.textContent='Copy URL', 1200);
+      });
 
-    applySite();
+      try {
+        const v = await (await fetch(base + '/versioning.json', { cache:'no-store' })).json();
+        const sources = Array.isArray(v.sources) ? v.sources : [];
+        sources.sort((a,b)=> String(a.name||a.id).localeCompare(String(b.name||b.id)));
+        renderSources(card, base, sources);
+      } catch (e) {
+        card.querySelector('.count').innerHTML = '<span class="err">Couldn\'t load this repository right now.</span>';
+      }
+    }
+
+    async function main(){
+      applySite();
+      let repos = [];
+      try {
+        const d = await (await fetch('repos.json', { cache:'no-store' })).json();
+        repos = Array.isArray(d.repos) ? d.repos : (Array.isArray(d) ? d : []);
+      } catch { grid.textContent = 'Could not load the directory.'; return; }
+      if (!repos.length) { grid.textContent = 'No repositories listed yet.'; return; }
+      grid.innerHTML = '';
+      // Build cards in order; each fetches its own sources independently.
+      for (const r of repos) buildRepo(r);
+    }
+    main();
   </script>
 </body>
 </html>

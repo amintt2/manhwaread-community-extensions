@@ -4,37 +4,37 @@
   "repos": [
     {
       "name": "Community Extensions",
-      "description": "MangaDex, Bato.To, Hentai2Read, MangaPlus, nhentai.",
+      "description": "General-purpose sources, including major aggregators and trackers.",
       "url": "https://thenetsky.github.io/community-extensions/0.8",
       "contentHint": "mixed"
     },
     {
-      "name": "Madara Sites (42)",
-      "description": "WordPress/Madara-based sites: CoffeeManga, DragonTea, AstralLibrary and many more.",
+      "name": "Madara Sites",
+      "description": "Sources for the many reader sites built on the Madara / WordPress theme.",
       "url": "https://thenetsky.github.io/extensions-generic-0.8/madara",
       "contentHint": "mixed"
     },
     {
-      "name": "MangaStream Sites (20)",
-      "description": "MangaStream/MangaReader-themed scanlation sites.",
+      "name": "MangaStream Sites",
+      "description": "Sources for MangaStream / MangaReader-themed scanlation sites.",
       "url": "https://thenetsky.github.io/extensions-generic-0.8/mangastream",
       "contentHint": "mixed"
     },
     {
-      "name": "MangaCatalog Sites (29)",
-      "description": "Catalog-themed reader sites.",
+      "name": "MangaCatalog Sites",
+      "description": "Sources for catalog-style reader sites.",
       "url": "https://thenetsky.github.io/extensions-generic-0.8/mangacatalog",
       "contentHint": "mixed"
     },
     {
       "name": "NineManga",
-      "description": "NineManga in several languages.",
+      "description": "NineManga, available in several languages.",
       "url": "https://pandeynmn.github.io/extensions-foreign/ninemanga-0.8",
       "contentHint": "sfw"
     },
     {
-      "name": "Ivan's Paperback 0.8 Extensions",
-      "description": "AsuraScans, FlameComics, MangaBuddy, MangaK, RizzFables and more.",
+      "name": "Ivan's Paperback Extensions",
+      "description": "A mixed collection of popular scanlation sources.",
       "url": "https://ivanmatthew.github.io/ivans-paperback-extensions/paperback-0.8",
       "contentHint": "mixed"
     }
